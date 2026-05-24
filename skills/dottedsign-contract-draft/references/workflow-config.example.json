@@ -1,0 +1,80 @@
+{
+  "sheet": {
+    "spreadsheet_id": "TODO_SPREADSHEET_ID",
+    "worksheet": "TODO_WORKSHEET_NAME",
+    "header_row": 1,
+    "status_column": "contract_status"
+  },
+  "drive": {
+    "folder_id": "TODO_DRIVE_FOLDER_ID",
+    "file_id_column": "drive_file_id",
+    "document_key_column": "document_key",
+    "file_name_column": "drive_file_name",
+    "allow_search_fallback": true,
+    "preferred_export_mime_type": "application/pdf"
+  },
+  "row_mapping": {
+    "row_id_column": "row_id",
+    "action_column": "contract_action",
+    "party_name_parts": [
+      "party_type",
+      "party_name_primary",
+      "party_tax_id"
+    ],
+    "required_columns": [
+      "party_name_primary",
+      "signer_1_name",
+      "signer_1_email"
+    ],
+    "already_processed_statuses": [
+      "DRAFT_CREATED",
+      "SENT",
+      "COMPLETED"
+    ]
+  },
+  "signers": [
+    {
+      "name_column": "signer_1_name",
+      "email_column": "signer_1_email",
+      "role_column": "signer_1_role",
+      "required": true
+    },
+    {
+      "name_column": "signer_2_name",
+      "email_column": "signer_2_email",
+      "role_column": "signer_2_role",
+      "required": false
+    }
+  ],
+  "dottedsign": {
+    "api_base_url": "https://api.dottedsign.com/v1",
+    "mode": "draft",
+    "title_parts": [
+      "party_name",
+      "document_key"
+    ],
+    "scripts": {
+      "setup_credentials": "scripts/setup_credentials.js",
+      "check_setup": "scripts/check_setup.js",
+      "run_dottedsign_draft": "scripts/run_dottedsign_draft.js",
+      "create_access_token": "scripts/create_access_token.js",
+      "pdf_to_base64": "scripts/pdf_to_base64.js",
+      "create_sign_task": "scripts/create_sign_task.js",
+      "verify_sign_task": "scripts/verify_sign_task.js"
+    },
+    "verification": {
+      "get_task_path": "/sign_tasks?task_id={task_id}",
+      "read_task_path": "/sign_tasks/read?task_id={task_id}"
+    }
+  },
+  "writeback": {
+    "enabled": false,
+    "columns": {
+      "status": "contract_status",
+      "task_id": "dottedsign_task_id",
+      "draft_url": "dottedsign_draft_url",
+      "last_error": "last_error",
+      "updated_at": "updated_at"
+    }
+  }
+}

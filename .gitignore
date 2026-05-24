@@ -1,0 +1,35 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+credentials.json
+**/credentials.json
+**/workflow-config.local.json
+
+# DottedSign local runtime artifacts
+**/dottedsign-token*.json
+**/dottedsign-*-base64.json
+**/dottedsign-*-request*.json
+**/dottedsign-*-expected*.json
+**/dottedsign-*-verify*.json
+**/dottedsign-*-result.json
+**/dottedsign-create-result.json
+**/dottedsign-verify-result.json
+
+# Generated or downloaded contract files
+*.pdf
+*.docx
+
+# Local scratch/output folders
+tmp/
+temp/
+external/
+.agents/
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
+
+# Dependency folders, if scripts are expanded later
+node_modules/

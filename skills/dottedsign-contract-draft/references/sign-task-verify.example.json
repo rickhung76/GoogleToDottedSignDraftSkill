@@ -1,0 +1,29 @@
+{
+  "status": "draft",
+  "file_name": "Aiworks 服務合約_簽約人_YYYY-MM-DD.pdf",
+  "has_order": false,
+  "signer": {
+    "name": "簽署者姓名",
+    "email": "signer@example.com"
+  },
+  "cc_infos": [
+    {
+      "name": "副件收件人姓名_主管",
+      "email": "manager@example.com"
+    },
+    {
+      "name": "副件收件人姓名_HR",
+      "email": "hr@example.com"
+    }
+  ],
+  "signature_field": {
+    "field_type": "signature",
+    "page": 3,
+    "coord": [
+      82.63705658164763,
+      440.0421797126943,
+      182.63705658164764,
+      467.81995749047206
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "base64_json_path": "/tmp/contract-base64.json",
+  "file_name": "Aiworks 服務合約_簽約人_YYYY-MM-DD.pdf",
+  "has_order": false,
+  "start": false,
+  "deadline_days": 7,
+  "message": "嗨,\n\n我是 Aiworks HR Caridee，感謝你願意再次以行動來支持人才的培育。\n\n因不同的合作課程會簽署不同的合約，邀請你審閱合約，並簽完線上合約簽署。\n\n如果你對合約的任何內容有疑問或需要進一步說明，請隨時與我聯繫。Thanks!\n\n期待你的加入：）\n\n\nBest Regards，\nAiworks HR Caridee\nDC: _caridee\nLine: Caridee0307",
+  "receiver_lang": "en",
+  "owner_informable": false,
+  "signer": {
+    "name": "簽署者姓名",
+    "email": "signer@example.com"
+  },
+  "cc_infos": [
+    {
+      "name": "副件收件人姓名_主管",
+      "email": "manager@example.com"
+    },
+    {
+      "name": "副件收件人姓名_HR",
+      "email": "hr@example.com"
+    },
+    {
+      "name": "副件收件人姓名_PM",
+      "email": "pm@example.com"
+    }
+  ],
+  "stage_setting": {
+    "informable": false,
+    "reviewed_skip_confirm": true
+  },
+  "signature_field": {
+    "field_type": "signature",
+    "coord": [
+      82.63705658164763,
+      440.0421797126943,
+      182.63705658164764,
+      467.81995749047206
+    ],
+    "page": 3
+  }
+}

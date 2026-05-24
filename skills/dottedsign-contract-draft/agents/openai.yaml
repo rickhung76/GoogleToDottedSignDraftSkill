@@ -1,0 +1,8 @@
+interface:
+  display_name: "DottedSign Contract Draft"
+  short_description: "Create DottedSign drafts from Sheet rows"
+  brand_color: "#1E88E5"
+  default_prompt: "Use $dottedsign-contract-draft to create a DottedSign contract draft from row11."
+
+policy:
+  allow_implicit_invocation: true
