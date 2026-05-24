@@ -15,6 +15,7 @@ const DEFAULT_CONFIG_FILE = path.join(SKILL_DIR, "references", "workflow-config.
 const REQUIRED_SCRIPTS = [
   "setup_credentials.js",
   "check_setup.js",
+  "drive_fetch_to_base64.js",
   "pdf_to_base64.js",
   "run_dottedsign_draft.js",
   "create_access_token.js",

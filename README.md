@@ -55,6 +55,10 @@ Do not commit this credentials file.
 
 Codex should guide these checks during first-time setup.
 
+## Drive PDF Handling
+
+The skill does not require Codex to download Drive PDFs through `drive.google.com` or temporary download URLs. It uses the Google Drive connector's raw fetch response and converts the returned `b64_string` into the base64 JSON required by DottedSign.
+
 ## Included Skill
 
 ```text

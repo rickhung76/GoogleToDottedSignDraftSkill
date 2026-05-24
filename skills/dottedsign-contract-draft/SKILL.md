@@ -87,8 +87,10 @@ After these checks pass, tell the user they can run prompts like `請用 $dotted
    - Do not send signing invitations unless the user explicitly asks for send mode and confirms.
 
 7. Create the DottedSign draft through the REST runner.
-   - Download/export the Drive document as PDF.
-   - Convert the PDF with `scripts/pdf_to_base64.js`.
+   - Use the Google Drive connector to fetch/export the Drive document with `download_raw_file=true`.
+   - Prefer the connector response's `b64_string`; save the connector response JSON to `/tmp`, then convert it with `scripts/drive_fetch_to_base64.js`.
+   - If and only if a real local PDF path is already available, convert it with `scripts/pdf_to_base64.js`.
+   - Do not use `curl`, browser automation, `drive.google.com`, or temporary `oaiusercontent.com` URLs to download Drive files; Codex runtimes often cannot resolve those hosts.
    - Build a request JSON using `references/sign-task-request.example.json`.
    - Include CC recipients from `cc_recipients`; skip blank optional CC rows, but stop if a required CC is incomplete.
    - Dry-run `scripts/run_dottedsign_draft.js <request.json>` first.

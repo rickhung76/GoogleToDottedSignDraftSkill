@@ -10,7 +10,8 @@ Google Sheet and Google Drive access still use the Google Drive connector.
 | --- | --- | --- |
 | Setup | `scripts/setup_credentials.js` | Creates the local credentials template at `~/.config/dottedsign-contract-draft/credentials.json`. |
 | Setup | `scripts/check_setup.js` | Checks local credentials, default config, and bundled scripts without calling external APIs. |
-| 1 | `scripts/pdf_to_base64.js` | Converts the contract PDF to base64 JSON. |
+| 1 | `scripts/drive_fetch_to_base64.js` | Preferred path. Converts a Google Drive connector raw fetch response containing `b64_string` into base64 JSON. |
+| Fallback | `scripts/pdf_to_base64.js` | Converts a local PDF file to base64 JSON when a real local PDF path already exists. |
 | 2 | `scripts/run_dottedsign_draft.js` | Primary entrypoint. Gets an access token, creates the draft sign task, and verifies it. |
 | Helper | `scripts/create_access_token.js` | Low-level token helper used by the runner. |
 | Helper | `scripts/create_sign_task.js` | Low-level `POST /v1/sign_tasks` helper used by the runner. |
@@ -64,7 +65,19 @@ node .agents/skills/dottedsign-contract-draft/scripts/check_setup.js
 
 ## Prepare Request
 
-Prepare the PDF base64:
+Prefer preparing PDF base64 from the Google Drive connector response.
+
+1. Use the Google Drive connector to fetch the target PDF with `download_raw_file=true`.
+2. Save the full connector response JSON to `/tmp/drive-fetch.json`.
+3. Convert the connector response:
+
+```bash
+node .agents/skills/dottedsign-contract-draft/scripts/drive_fetch_to_base64.js /tmp/drive-fetch.json --out /tmp/contract-base64.json
+```
+
+Do not use `curl`, browser automation, `drive.google.com`, or temporary `oaiusercontent.com` download URLs. Many Codex runtimes do not have outbound DNS/network access for those hosts, while the Google Drive connector can return `b64_string` directly.
+
+If a real local PDF path already exists, this fallback is also supported:
 
 ```bash
 node .agents/skills/dottedsign-contract-draft/scripts/pdf_to_base64.js /path/to/contract.pdf --out /tmp/contract-base64.json

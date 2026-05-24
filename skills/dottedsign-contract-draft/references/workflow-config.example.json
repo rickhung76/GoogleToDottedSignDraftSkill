@@ -56,6 +56,7 @@
     "scripts": {
       "setup_credentials": "scripts/setup_credentials.js",
       "check_setup": "scripts/check_setup.js",
+      "drive_fetch_to_base64": "scripts/drive_fetch_to_base64.js",
       "run_dottedsign_draft": "scripts/run_dottedsign_draft.js",
       "create_access_token": "scripts/create_access_token.js",
       "pdf_to_base64": "scripts/pdf_to_base64.js",
